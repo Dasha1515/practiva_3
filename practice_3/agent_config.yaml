@@ -1,0 +1,13 @@
+# SIEM Agent Configuration
+server:
+  host: "127.0.0.1"  # IP адрес сервера СУБД (куда отправлять события)
+  port: 8085  # Порт сервера СУБД
+
+logging:
+  agent_id: "agent-ubuntu-01"  # ID агента
+  sources:
+    - auditd
+    - syslog
+    - bash_history
+  send_interval: 30  # Интервал отправки событий
+  batch_size: 100  # Размер пакета (максимум 100 событий)
